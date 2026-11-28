@@ -1,0 +1,20 @@
+{
+  "tokenUrl": "https://asesor-agencia.TU-USUARIO.workers.dev",
+  "brand": "Tu Agencia",
+  "wa": "5493541123456",
+  "name": "Lucía",
+  "gender": "f",
+  "voice": "Kore",
+  "persona": "cercana",
+  "extra": "Atendemos de lunes a viernes de 9 a 18. Ofrecer siempre una visita a la agencia.",
+  "autoVoice": "si",
+  "idle1": 25,
+  "idle2": 15,
+  "mchat": "gemini-2.5-flash",
+  "mlive": "gemini-3.1-flash-live-preview",
+  "plans": [
+    { "c": 230000, "ent": 500000, "ne": 2, "q": 7, "tag": "Cuota más baja", "note": "" },
+    { "c": 410000, "ent": 850000, "ne": 2, "q": 5, "tag": "Equilibrado", "note": "" },
+    { "c": 610000, "ent": 1300000, "ne": 2, "q": 3, "tag": "Más rápido", "note": "Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones." }
+  ]
+}
