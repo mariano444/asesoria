@@ -1,0 +1,45 @@
+{
+  "brand": "MUNDOAUTO",
+  "wa": "543518145289",
+  "name": "MARIANO",
+  "gender": "m",
+  "voice": "Puck",
+  "persona": "profesional",
+  "extra": "",
+  "autoVoice": "si",
+  "idle1": "25",
+  "idle2": "15",
+  "catalogo": "",
+  "legal": "",
+  "tokenUrl": "https://autoencuotas.netlify.app",
+  "key": "",
+  "mchat": "gemini-3.8-flash",
+  "mlive": "gemini-3.1-flash-live-preview",
+  "plans": [
+    {
+      "c": 230000,
+      "ent": 500000,
+      "ne": 2,
+      "q": 7,
+      "tag": "Cuota más baja",
+      "note": ""
+    },
+    {
+      "c": 410000,
+      "ent": 850000,
+      "ne": 2,
+      "q": 5,
+      "tag": "Equilibrado",
+      "note": ""
+    },
+    {
+      "c": 610000,
+      "ent": 1300000,
+      "ne": 2,
+      "q": 3,
+      "tag": "Más rápido",
+      "note": "Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones."
+    }
+  ],
+  "pin": "yhwbd1"
+}
