@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu cuota de hoy es tu auto de mañana</title>
+<style>
+:root{box-sizing:border-box;--bg:#f2f4f9;--card:#fff;--tx:#0d1424;--mut:#5a6578;--line:#e3e8f1;--acc:#2563eb;--acc2:#7c3aed;--ok:#0fa968;--okbg:#e3f6ec;--h1:#0a1736;--h2:#1e47d6;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e16;--card:#141a26;--tx:#edf0f7;--mut:#9aa5b9;--line:#242c3d;--acc:#5b9bff;--acc2:#a78bfa;--ok:#34d399;--okbg:#0f2a1d;--h1:#050b1c;--h2:#1c3a96}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;color:#fff;z-index:2;font-weight:800;letter-spacing:-.01em}
+.hero{background:radial-gradient(60% 80% at 85% 0%,rgba(124,58,237,.55),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(37,99,235,.6),transparent 60%),linear-gradient(135deg,var(--h1),var(--h2));color:#fff;padding:calc(72px + env(safe-area-inset-top,0px)) 20px 96px;text-align:center}
+.hero small{letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-size:.72rem;font-weight:700}
+.hero h1{font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.08;margin:10px auto;max-width:700px;letter-spacing:-.03em}
+.hero p{margin:0 auto;max-width:540px;opacity:.88}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.pills span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:6px 13px;border-radius:99px;font-size:.8rem;font-weight:600;backdrop-filter:blur(6px)}
+.wrap{max-width:1120px;margin:-64px auto 0;padding:0 14px;display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(10,20,50,.07)}
+.lab{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+/* asesor */
+.adv{position:sticky;top:14px;padding:0;overflow:hidden;border:0;box-shadow:0 18px 50px rgba(30,60,160,.22)}
+.advh{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;padding:18px;display:flex;gap:14px;align-items:center}
+.av{position:relative;flex:none;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#fff3,#fff1);border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:2.1rem}
+.av:after{content:"";position:absolute;right:2px;bottom:4px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid var(--h2)}
+.adv.speaking .av{animation:sp 1.1s infinite}@keyframes sp{50%{box-shadow:0 0 0 10px rgba(255,255,255,.2)}}
+.advh b{display:block;font-size:1.15rem;line-height:1.15}.advh small{opacity:.8}
+.advb{padding:16px}
+.bub{background:var(--bg);border-radius:18px;border-top-left-radius:4px;padding:14px 16px;font-size:1.02rem;min-height:92px;white-space:pre-wrap}
+.me{font-size:.82rem;color:var(--mut);margin:8px 2px 0;min-height:1.2em;text-align:right}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{transform:translateY(-4px);opacity:.4}}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.opts button{border:1.5px solid var(--acc);background:none;color:var(--acc);border-radius:99px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:.15s}.opts button:hover{background:var(--acc);color:#fff}
+.inp{display:flex;gap:6px;margin-top:10px}
+input,select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);min-width:0}
+.inp input{flex:1}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:default}
+.mic{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:14px;font-size:1rem}.mic.live{background:#ef4444;animation:pu 1.3s infinite}@keyframes pu{50%{box-shadow:0 0 0 8px rgba(239,68,68,.25)}}
+details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer}.log{max-height:180px;overflow:auto;margin-top:6px;display:flex;flex-direction:column;gap:4px}.log div.u{color:var(--acc);text-align:right}
+/* simulador */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.plan{position:relative;border:2px solid var(--line);background:var(--bg);color:var(--tx);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;font:inherit;transition:.2s}
+.plan.on{border-color:var(--acc);background:var(--card);transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb,var(--acc) 28%,transparent)}
+.plan b{display:block;font-size:1.4rem;letter-spacing:-.02em}.plan small{display:block;color:var(--mut);font-size:.78rem}
+.tag{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:800;background:var(--okbg);color:var(--ok);padding:3px 9px;border-radius:99px}
+.carin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:.9rem}.carin input{font-weight:700;width:180px}
+.warn{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f59e0b 18%,transparent);font-size:.84rem}
+.grid{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.ring{position:relative;width:150px;height:150px}.ring svg{transform:rotate(-90deg)}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font-size:2.1rem;line-height:1}.ring small{color:var(--mut);font-size:.66rem;letter-spacing:.08em}
+.num small{color:var(--mut);display:block;font-size:.8rem}.num b.big{font-size:clamp(1.8rem,5vw,2.4rem);letter-spacing:-.03em;color:var(--ok);display:block;line-height:1.1}
+.num .rest{margin-top:8px;font-size:.92rem;color:var(--mut)}.num .rest b{color:var(--tx)}
+.lvl{display:inline-block;margin-top:8px;font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+.road{position:relative;height:74px;margin:14px 8px 0}.road .line{position:absolute;left:0;right:0;bottom:12px;height:8px;border-radius:8px;background:var(--line)}
+.road .fill{position:absolute;left:0;bottom:12px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .7s cubic-bezier(.4,0,.2,1)}
+.car{position:absolute;bottom:20px;font-size:2rem;transform:translateX(-50%) scaleX(-1);transition:left .7s cubic-bezier(.4,0,.2,1);line-height:1}.flag{position:absolute;right:-6px;bottom:18px;font-size:1.6rem}
+.mk{position:absolute;bottom:8px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--line);transform:translateX(-50%);transition:.4s}.mk.d{border-color:var(--ok);background:var(--ok)}
+.cur h2{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}.cur p{margin:0;color:var(--mut)}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.s{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;text-align:left;cursor:pointer;font-size:.9rem}
+.s i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:800;border:2px solid var(--line);flex:none}
+.s.d{color:var(--tx)}.s.d i{background:var(--ok);border-color:var(--ok);color:#fff}.s.n{border-color:var(--acc);color:var(--tx);background:color-mix(in srgb,var(--acc) 8%,transparent);font-weight:700}.s.n i{border-color:var(--acc);color:var(--acc)}.s em{margin-left:auto;font-style:normal;font-weight:700}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.callout{background:var(--okbg);border-color:var(--ok)}.callout div{color:var(--mut);font-size:.9rem;margin-top:4px}
+.win{display:none;text-align:center;background:var(--okbg);border:2px solid var(--ok)}.win h3{margin:0;font-size:1.3rem;color:var(--ok)}.win p{margin:6px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.how div{text-align:center;font-size:.88rem;color:var(--mut)}.how b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;margin:0 auto 6px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.cta div.in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px}
+.mini{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;background:none;border:0;color:var(--tx);font:inherit;text-align:left;padding:0}
+.mini .m{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:1.3rem}
+.mini span{font-size:.82rem;color:var(--mut);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mini span b{display:block;color:var(--tx);font-size:.88rem}
+.cta a{background:#22c55e;color:#fff;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:14px;white-space:nowrap}
+.foot{text-align:center;color:var(--mut);font-size:.74rem;margin:8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.adv{position:static}.hero{padding-bottom:84px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr;justify-items:center;text-align:center}.how{grid-template-columns:1fr}}
+</style></head><body>
+<div style="position:relative"><div class="top"><span id="brand">Tu Agencia</span><span>🚗</span></div>
+<header class="hero"><small>Sistema crediticio de la agencia</small>
+<h1>Tu cuota de hoy es tu auto de mañana</h1>
+<p>Armá tu historial crediticio pagando cuotas a través de la agencia. Todo lo que pagás es saldo a tu favor y se resta del valor del auto.</p>
+<div class="pills"><span>✔ 100% financiado con tu DNI</span><span>✔ Seguimiento online</span><span>✔ Retiro en la última cuota</span></div></header></div>
+
+<div class="wrap">
+<aside class="card adv" id="adv" aria-label="Asesor de ventas">
+ <div class="advh"><div class="av" id="av">👩‍💼</div><div><b id="nm"></b><small id="st">Asesora de la agencia · en línea</small></div></div>
+ <div class="advb">
+  <div class="bub" id="bub"><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="me" id="me"></div>
+  <div class="opts" id="opts"></div>
+  <div class="inp"><input id="aiIn" placeholder="Escribí tu respuesta o duda…" autocomplete="off" aria-label="Tu mensaje"><button class="btn" id="aiGo">Enviar</button></div>
+  <button class="btn mic" id="mic">🎙️ Hablar con el asesor</button>
+  <details><summary>Ver la conversación</summary><div class="log" id="log"></div></details>
+ </div>
+</aside>
+
+<main>
+<section class="card"><p class="lab">1 · Elegí tu cuota</p><div class="plans" id="plans"></div>
+<div class="carin"><span>2 · Valor del auto que querés:</span><input id="car" type="number" value="12000000" step="100000" aria-label="Valor del auto"></div>
+<div class="warn" id="warn"></div></section>
+
+<section class="card"><p class="lab">3 · Mirá cómo avanzás</p>
+<div class="grid"><div class="ring"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .7s"/></svg><div><b id="sc">0</b><small>NIVEL CREDITICIO</small></div></div>
+<div class="num"><small>Ya es tuyo, a tu favor</small><b class="big" id="k1">$0</b><div class="rest">Te falta para tu auto: <b id="k2"></b></div><span class="lvl" id="lvl"></span></div></div>
+<div class="road" id="rd"><div class="line"></div><div class="fill" id="fl"></div><div class="car" id="cr">🚗</div><div class="flag">🏁</div></div>
+<div class="cur"><h2 id="bt"></h2><p id="bm"></p></div>
+<div class="steps" id="steps"></div>
+<div class="ctrl"><button class="btn g" id="pv">← Atrás</button><button class="btn" id="nx">Siguiente →</button><button class="btn g" id="pl">▶ Ver todo solo</button><button class="btn g" id="rs">Reiniciar</button></div></section>
+
+<section class="card callout"><b>⏱ Empezá cuanto antes, retirá tu auto cuanto antes.</b><div>Las cuotas se pagan en orden y no se adelantan: así es justamente como formás tu historial para retirar el auto (se podría evaluar en el camino). El retiro se da al pagar la última cuota.</div></section>
+<section class="card win" id="win"><h3>🎉 ¡Apto para retirar tu auto!</h3><p id="ws"></p></section>
+<section class="card"><p class="lab">Así de simple</p><div class="how"><div><b>1</b>Te registrás con tu DNI y hacés la entrada</div><div><b>2</b>Pagás tus cuotas y tu historial se forma</div><div><b>3</b>Con la última cuota retirás tu unidad</div></div></section>
+<p class="foot">Demostración con datos ficticios. Condiciones sujetas a evaluación de la agencia.</p>
+</main></div>
+
+<div class="cta"><div class="in"><button class="mini" id="mini" aria-label="Volver al asesor"><div class="m" id="mav">👩‍💼</div><span><b id="mnm"></b><span id="mt"></span></span></button><a id="wa" target="_blank" rel="noopener">Quiero empezar →</a></div></div>
+
+<script>
+const $=id=>document.getElementById(id),M=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+const DEF={key:'',mchat:'gemini-3.8-flash',mlive:'gemini-3.1-flash-live-preview',wa:'',brand:'Tu Agencia',name:'Lucía',gender:'f',voice:'Kore',persona:'cercana',extra:'',plans:[
+ {c:230000,ent:500000,ne:2,q:7,tag:'Cuota más baja',note:''},{c:410000,ent:850000,ne:2,q:5,tag:'Equilibrado',note:''},
+ {c:610000,ent:1300000,ne:2,q:3,tag:'Más rápido',note:'Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones.'}]};
+const PERS={cercana:'Cercana, cálida y empática; trato de vos y un toque de humor suave.',profesional:'Profesional, formal y precisa; transmite seguridad y confianza.',dinamica:'Dinámica y entusiasta; transmite energía y una urgencia amable para avanzar.',consultiva:'Tranquila y consultiva; escucha, pregunta y asesora sin presionar.'};
+let C={...DEF},PL=[],p=0,i=0,steps=[],tm=null,shown=0,lead={},hist=[],fi=0,FLOW=[],chain=Promise.resolve(),ws=null,ac=null,st=null,pr=null,nt=0,srcs=[],lout='',lin='';
+const dbg=e=>location.hash=='#preview'?' ('+e+')':'';
+const S=()=>{const f=C.gender!='m';return{name:C.name||(f?'Lucía':'Mateo'),f,voice:C.voice||(f?'Kore':'Puck'),pers:PERS[C.persona]||PERS.cercana,extra:C.extra||''}};
+const waNum=()=>String(C.wa||'').replace(/\D/g,'');
+const entT=P=>P.e.reduce((a,b)=>a+b,0);
+function paint(){const s=S();document.title=(C.brand||'')+' · Tu cuota de hoy es tu auto de mañana';$('brand').textContent=C.brand;$('nm').textContent=s.name;$('mnm').textContent=s.name;$('st').textContent=(s.f?'Asesora':'Asesor')+' de la agencia · en línea';$('av').textContent=$('mav').textContent=s.f?'👩‍💼':'👨‍💼';$('mic').textContent='🎙️ Hablar con '+s.name}
+/* ---------- simulador ---------- */
+function build(){const P=PL[p];steps=[{l:'Inicio',t:'Empezás con tu DNI',m:'Te registrás en la agencia y activás tu seguimiento online.',a:0}];
+ P.e.forEach((a,k)=>steps.push({l:'Entrada'+(P.e.length>1?' '+(k+1)+' de '+P.e.length:''),t:'Entrada: '+M(a),m:'No es un gasto: es plata que ya queda a tu favor para tu auto.',a}));
+ for(let k=1;k<=P.q;k++){const L=k==P.q;steps.push({l:L?`Cuota ${k} · Retiro 🏁`:`Cuota ${k} de ${P.q}`,t:L?`Última cuota (${M(P.c)}): ¡retirás tu auto!`:`Cuota ${k} de ${P.q}: ${M(P.c)}`,m:L?'Con este pago tu historial queda formado y quedás habilitado para retirar la unidad. Todo lo que pagaste se resta del valor del auto.':`Cada pago puntual mejora tu nivel y suma a tu favor. Te faltan ${P.q-k}.`,a:P.c,end:L?1:0})}}
+const paid=k=>steps.slice(0,k+1).reduce((s,x)=>s+x.a,0);
+function count(to){const from=shown,t0=performance.now();shown=to;(function f(t){const k=Math.min((t-t0)/600,1);$('k1').textContent=M(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
+function plans(){$('plans').innerHTML=PL.map((P,k)=>`<button class="plan ${k==p?'on':''}" onclick="pick(${k})"><b>${M(P.c)}</b><small>Entrada ${M(entT(P))}</small><small>${P.q} cuotas</small>${P.tg?`<span class="tag">${P.tg}</span>`:''}</button>`).join('');
+ const w=$('warn');w.style.display=PL[p].x?'block':'none';w.textContent=PL[p].x||''}
+function pick(k){stop();p=Math.min(Math.max(k,0),PL.length-1);i=0;shown=0;build();plans();render()}
+function render(){const n=steps.length-1,pd=paid(i),car=+$('car').value||0,pc=i/n,s=steps[i],P=PL[p];
+ count(pd);$('k2').textContent=M(Math.max(car-pd,0));$('sc').textContent=Math.round(pc*100);$('rg').style.strokeDashoffset=326.7*(1-pc);
+ $('lvl').textContent=pc==0?'Sin historial':pc<.5?'Historial en formación':pc<1?'Historial sólido':'Apto para retiro ✔';
+ $('fl').style.width=pc*100+'%';$('cr').style.left=pc*100+'%';
+ $('rd').querySelectorAll('.mk').forEach(e=>e.remove());
+ steps.forEach((x,k)=>{if(k&&k<n){const d=document.createElement('div');d.className='mk'+(k<=i?' d':'');d.style.left=k/n*100+'%';$('rd').appendChild(d)}});
+ $('bt').textContent=s.t;$('bm').textContent=s.m;
+ $('steps').innerHTML=steps.map((x,k)=>`<button class="s ${k<i?'d':k==i?'n':''}" onclick="go(${k})"><i>${k<i?'✓':k+1}</i>${x.l}<em>${x.a?M(x.a):''}</em></button>`).join('');
+ $('pv').disabled=i==0;$('nx').disabled=i==n;$('win').style.display=s.end?'block':'none';
+ $('ws').innerHTML=`Pagaste <b>${M(pd)}</b> en ${P.e.length+P.q} pagos. Para un auto de ${M(car)}, te quedan <b>${M(Math.max(car-pd,0))}</b>.`}
+function go(k){stop();i=Math.min(Math.max(k,0),steps.length-1);render()}
+function stop(){clearInterval(tm);tm=null;$('pl').textContent='▶ Ver todo solo'}
+$('nx').onclick=()=>{stop();if(i<steps.length-1){i++;render()}};$('pv').onclick=()=>{stop();if(i>0){i--;render()}};$('rs').onclick=()=>{stop();i=0;render()};
+$('pl').onclick=()=>{if(tm)return stop();if(i==steps.length-1)i=0;$('pl').textContent='⏸ Pausar';render();tm=setInterval(()=>{if(i<steps.length-1){i++;render()}else stop()},1700)};
+$('car').oninput=render;
+/* ---------- asesor (conversación en la página) ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function log(t,c){const d=document.createElement('div');d.textContent=(c=='u'?'Vos: ':S().name+': ')+t;d.className=c;$('log').appendChild(d);$('log').scrollTop=1e5}
+function show(t){$('bub').textContent=t;$('mt').textContent=t;log(t,'a')}
+const say=t=>chain=chain.then(async()=>{$('adv').classList.add('speaking');$('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';await sleep(500+Math.min(t.length*14,1400));show(t);$('adv').classList.remove('speaking')});
+function chips(a){$('opts').innerHTML=(a||[]).map(x=>`<button>${x}</button>`).join('')}
+$('opts').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
+const greet=()=>{const s=S();return `¡Hola, bienvenido/a a ${C.brand||'la agencia'}! 👋 Soy ${s.name}, tu ${s.f?'asesora':'asesor'}. Estoy para acompañarte como si estuvieras acá en el salón: te explico cómo formar tu historial crediticio y retirar tu auto, sin vueltas.`};
+function makeFlow(){FLOW=[
+ {k:'nombre',q:'Para empezar, ¿cómo te llamo?',o:null,r:v=>`Un gusto, ${v}! 😊 Te hago unas preguntas rápidas para armarte la mejor opción.`},
+ {k:'uso',q:'Contame, ¿para qué necesitás el auto?',o:['Para trabajar','Para la familia','Uso diario / ciudad','Mi primer auto'],r:v=>({'Para trabajar':'Excelente: un auto para trabajar es una herramienta. Y acá lo que pagás ya queda a tu favor.','Para la familia':'Muy bien, la comodidad y la seguridad de la familia primero. Lo ajustamos a eso.','Uso diario / ciudad':'Perfecto, un auto para el día a día te cambia la rutina.','Mi primer auto':'¡Qué lindo momento! Un primer auto merece una compra tranquila y sin sorpresas.'})[v]||'Buenísimo, lo tengo en cuenta para recomendarte bien.'},
+ {k:'forma_compra',q:'¿Cómo te gustaría comprarlo?',o:['Todo en cuotas','Con una entrega y cuotas','Todavía no sé'],r:v=>({'Todo en cuotas':'Entendido: pagar en cuotas es justo lo que arma el sistema de la agencia.','Con una entrega y cuotas':'Buenísimo: la entrada y las cuotas se suman a tu favor.'})[v]||'Sin problema, te lo explico simple.'},
+ {k:'financiado_100',q:'¿Te gustaría financiarlo 100% con tu DNI? Así formás tu historial y todo lo que pagás se resta del auto.',o:['Sí, 100% financiado','Tengo algo para entregar','Quiero más info'],r:v=>/Sí/.test(v)?'¡Genial! Es 100% financiado con tu DNI: pagás por adelantado, formás tu historial y todo se resta del valor del auto.':/entregar/.test(v)?'Muy bien, cualquier entrega suma. Igual el sistema se financia con tu DNI y lo que pagás queda a tu favor.':'Te cuento: es 100% financiado con tu DNI. Pagás entrada y cuotas por adelantado, formás tu historial y todo se resta del auto.'},
+ {k:'cuota_posible',q:'¿Qué cuota te quedaría cómoda?',o:[...PL.map(P=>'Hasta '+M(P.c)),'Recomendame vos'],r:v=>`Con eso te muestro la opción de ${M(PL[p].c)} por cuota. ¡Mirá cómo avanza en la pantalla!`},
+ {k:'auto_deseado',q:'¿Qué auto o presupuesto tenés en mente?',o:['Hasta $8 millones','Entre $8 y $15 millones','Más de $15 millones','Todavía no sé'],r:v=>'Anotado. Con eso ya tengo todo para armarte tu camino.'}]}
+const num=t=>{const m=t.replace(/\./g,'').match(/\d+/);return m?+m[0]:0};
+function answer(t){chips([]);const f=FLOW[fi];lead[f.k]=t;
+ if(f.k=='cuota_posible'){const n=num(t);let k=Math.min(1,PL.length-1);if(n){k=0;PL.forEach((P,j)=>{if(P.c<=n)k=j})}pick(k)}
+ if(f.k=='auto_deseado'){let n=num(t);if(/mill/i.test(t)&&n<1000)n*=1e6;if(/Hasta \$8/.test(t))n=8e6;if(/Entre/.test(t))n=12e6;if(/Más de/.test(t))n=18e6;if(n>=1e6){$('car').value=n;render()}}
+ say(f.r(t));fi++;if(fi<FLOW.length){say(FLOW[fi].q);ask()}else finish()}
+function ask(){chain=chain.then(()=>chips(FLOW[fi]?.o||[]))}
+function finish(){const P=PL[p];
+ say(`${lead.nombre||'Listo'}, con lo que me contaste te armé tu camino: cuota de ${M(P.c)}, entrada de ${M(entT(P))} y ${P.q} cuotas. Todo lo que pagás se resta del valor del auto. Lo ideal es empezar cuanto antes: así retirás tu auto cuanto antes.`);
+ say('¿Lo dejamos listo? Tocá "Quiero empezar" y le paso todos tus datos a un asesor por WhatsApp. Si antes querés, te respondo cualquier duda.');
+ chain=chain.then(()=>chips(['✅ Quiero empezar','¿Se pueden adelantar cuotas?','¿Cómo funciona?']))}
+function waUrl(){const P=PL[p],car=+$('car').value||0;
+ const L=[['uso','Para qué lo necesita'],['forma_compra','Cómo quiere comprarlo'],['financiado_100','¿100% financiado con DNI?'],['cuota_posible','Cuota que puede pagar'],['auto_deseado','Auto / presupuesto']];
+ const t=[`Hola! Soy ${lead.nombre||'un cliente'} 👋 Quiero empezar con mi historial crediticio en la agencia.`,'',`• Plan elegido: cuota ${M(P.c)} · entrada ${M(entT(P))} · ${P.q} cuotas`,...L.filter(x=>lead[x[0]]).map(x=>`• ${x[1]}: ${lead[x[0]]}`),`• Valor de referencia del auto: ${M(car)}`,'','Quedo a la espera de un asesor. ¡Gracias!'].join('\n');
+ return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t)}
+function openWa(){show(`¡Genial${lead.nombre?', '+lead.nombre:''}! Te abro WhatsApp con todos tus datos para que un asesor te atienda 🙌`);window.open(waUrl(),'_blank')}
+$('wa').onclick=()=>{$('wa').href=waUrl()};
+$('mini').onclick=()=>$('adv').scrollIntoView({behavior:'smooth',block:'start'});
+const sys=(s=S())=>`Sos ${s.name}, ${s.f?'asesora':'asesor'} de ventas online de una agencia de autos en Argentina. Hablás en ${s.f?'femenino':'masculino'}. Personalidad: ${s.pers} Español rioplatense, claro y breve (máx. 3 oraciones; en voz, aún más corta), con voz natural y conversacional, sin sonar a robot. Tu objetivo es ayudar al cliente a entender el sistema crediticio de la agencia y avanzar hacia la compra, sin presionar ni mentir.
+SISTEMA: el cliente forma su historial crediticio pagando entrada y cuotas por adelantado a través de la agencia, con seguimiento online. Es 100% financiado con su DNI. Lo que paga es saldo a su favor y se resta del valor total del auto que elija. Al pagar la última cuota queda apto y retira la unidad.
+PLANES: ${PL.map((P,k)=>`Plan ${k+1}: cuota ${M(P.c)}, entrada ${M(entT(P))} (${P.e.length} pago${P.e.length>1?'s':''}), ${P.q} cuotas${P.x?'; '+P.x:''}`).join('. ')}.
+POLÍTICA DE CUOTAS: las cuotas NO se pueden adelantar: el sistema consiste justamente en formar el historial pagándolas en orden para poder retirar el auto; igual se podría evaluar en el camino con un asesor humano. Lo ideal es comenzar cuanto antes para retirar el auto cuanto antes. El retiro de la unidad se da al pagar la última cuota (no hay un paso aparte).${s.extra?'\nINSTRUCCIONES DEL NEGOCIO: '+s.extra:''}
+REGLAS: No inventes precios, tasas, stock, plazos ni requisitos que no estén acá; si no sabés, decí que lo confirma un asesor humano. Las condiciones están sujetas a evaluación de la agencia: no prometas aprobación. Usá las funciones para mostrar en pantalla lo que explicás.
+DESCUBRIMIENTO: ya te presentaste y preguntaste el nombre. Hacé UNA pregunta por vez, en este orden: para qué necesita el auto, cómo quiere comprarlo, si quiere financiarlo 100% con su DNI, qué cuota le queda cómoda y qué auto o presupuesto tiene en mente. Reaccioná con empatía, guardá cada dato con save_lead y avanzá. Con la cuota usá select_plan. Cuando tengas todo, resumí y llamá show_start_button para que toque "Quiero empezar" (eso envía sus datos por WhatsApp a un asesor humano). Actuá como un buen vendedor de agencia: cercano, que escucha y no presiona.
+DATOS RECOPILADOS: ${JSON.stringify(lead)}. ESTADO ACTUAL: plan ${p+1}, valor del auto ${M(+$('car').value||0)}, paso ${i+1} de ${steps.length}.`;
+const FN=[{name:'save_lead',description:'Guarda datos del cliente',parameters:{type:'OBJECT',properties:{nombre:{type:'STRING'},uso:{type:'STRING'},forma_compra:{type:'STRING'},financiado_100:{type:'STRING'},cuota_posible:{type:'STRING'},auto_deseado:{type:'STRING'}}}},
+{name:'show_start_button',description:'Muestra el botón Quiero empezar',parameters:{type:'OBJECT',properties:{}}},
+{name:'select_plan',description:'Muestra un plan en pantalla',parameters:{type:'OBJECT',properties:{plan:{type:'INTEGER'}},required:['plan']}},
+{name:'set_car_value',description:'Carga el valor del auto en pesos',parameters:{type:'OBJECT',properties:{valor:{type:'NUMBER'}},required:['valor']}},
+{name:'go_to_step',description:'Lleva la demostración a un paso (0 inicio, último = retiro)',parameters:{type:'OBJECT',properties:{paso:{type:'INTEGER'}},required:['paso']}}];
+function run(n,a){try{if(n=='save_lead'){Object.assign(lead,a);return 'guardado'}if(n=='show_start_button'){chips(['✅ Quiero empezar']);return 'ok'}
+ if(n=='select_plan'){pick(+a.plan-1);return 'Plan mostrado'}if(n=='set_car_value'){$('car').value=Math.round(+a.valor);render();return 'ok'}if(n=='go_to_step'){go(+a.paso);return 'ok'}}catch(e){}return 'ok'}
+function demo(t){t=t.toLowerCase();
+ if(/adelant|anticip|cancelar antes/.test(t))return 'Las cuotas no se pueden adelantar: el sistema consiste justamente en formar tu historial pagándolas en orden para poder retirar el auto. Igual, se podría evaluar en el camino con un asesor. Lo ideal es empezar cuanto antes para retirar tu auto cuanto antes.';
+ if(/resta|saldo|pierdo|perd/.test(t))return 'No perdés nada: todo lo que pagás es saldo a tu favor y se resta del valor total del auto que elijas.';
+ if(/dni|requisit|necesit/.test(t))return 'Para empezar necesitás tu DNI: es 100% financiado con tu DNI y con seguimiento online. Las condiciones están sujetas a evaluación de la agencia. Tocá "Quiero empezar" y un asesor te contacta.';
+ if(/retir|apto|habilit/.test(t)){go(steps.length-1);return 'Con el pago de la última cuota tu historial queda formado y retirás la unidad. Lo ideal es empezar cuanto antes para retirar cuanto antes.'}
+ if(/como|cómo|funciona/.test(t))return 'Es simple: 1) te registrás con tu DNI y hacés la entrada, 2) pagás tus cuotas y se forma tu historial, 3) con la última cuota retirás tu auto. Todo se resta del valor del auto.';
+ return 'Te cuento lo principal: pagás entrada y cuotas por adelantado, se forma tu historial y todo se resta del auto. ¿Qué cuota te quedaría cómoda? Con eso te recomiendo la opción ideal.'}
+async function chat(t){const key=(C.key||'').trim();if(!key)return demo(t);hist.push({role:'user',parts:[{text:t}]});
+ for(let r=0;r<4;r++){const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${C.mchat}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys()}]},contents:hist,tools:[{functionDeclarations:FN}]})});
+  const j=await res.json();if(!res.ok)throw new Error(j.error?.message||'Error de API');const parts=j.candidates?.[0]?.content?.parts||[];hist.push({role:'model',parts});const calls=parts.filter(x=>x.functionCall);
+  if(!calls.length)return parts.map(x=>x.text||'').join('').trim();hist.push({role:'user',parts:calls.map(c=>({functionResponse:{name:c.functionCall.name,response:{result:run(c.functionCall.name,c.functionCall.args||{})}}}))})}
+ return 'Listo, te lo mostré en pantalla.'}
+async function send(t){t=(t||$('aiIn').value).trim();if(!t)return;$('aiIn').value='';$('me').textContent='Vos: '+t;log(t,'u');chips([]);
+ if(/quiero empezar/i.test(t)){openWa();return}
+ if(ws&&ws.readyState==1){ws.send(JSON.stringify({realtimeInput:{text:t}}));return}
+ if(!(C.key||'').trim()&&fi<FLOW.length){answer(t);return}
+ $('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ try{const a=await chat(t);show(a);if(fi>=FLOW.length&&!$('opts').children.length)chips(['✅ Quiero empezar'])}catch(e){show('No pude conectar en este momento. Escribime igual y seguimos por acá, o tocá "Quiero empezar" para hablar con un asesor.'+dbg(e.message));console.error(e)}}
+$('aiGo').onclick=()=>send();$('aiIn').onkeydown=e=>{if(e.key=='Enter')send()};
+/* ---------- voz en vivo (Gemini Live) ---------- */
+const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode.apply(null,u.subarray(k,k+8192));return btoa(s)};
+function play(b){const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),i16=new Int16Array(u.buffer),f=new Float32Array(i16.length);for(let k=0;k<f.length;k++)f[k]=i16[k]/32768;
+ const ab=ac.createBuffer(1,f.length,24000);ab.copyToChannel(f,0);const s=ac.createBufferSource();s.buffer=ab;s.connect(ac.destination);nt=Math.max(nt,ac.currentTime);s.start(nt);nt+=ab.duration;srcs.push(s);s.onended=()=>srcs=srcs.filter(x=>x!==s)}
+setInterval(()=>{if(ac&&nt>ac.currentTime)$('adv').classList.add('speaking');else if(ws)$('adv').classList.remove('speaking')},250);
+async function startLive(){const key=(C.key||'').trim();
+ if(!key){show('Por ahora la voz no está disponible, pero escribime acá y te ayudo igual 😊');return}
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){show('No pude acceder al micrófono. Revisá los permisos del navegador o escribime por acá.');return}
+ ac=new AudioContext({sampleRate:16000});nt=0;$('st').textContent='Conectando…';
+ ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key));
+ ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/'+C.mlive,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S().voice}}}},systemInstruction:{parts:[{text:sys()}]},tools:[{functionDeclarations:FN}],inputAudioTranscription:{},outputAudioTranscription:{}}}));
+ ws.onmessage=async ev=>{const m=JSON.parse(ev.data instanceof Blob?await ev.data.text():ev.data);
+  if(m.setupComplete){$('mic').classList.add('live');$('mic').textContent='⏹ Terminar llamada';$('st').textContent='🎙️ Te escucho…';
+   const src=ac.createMediaStreamSource(st);pr=ac.createScriptProcessor(4096,1,1);pr.onaudioprocess=e=>{if(!ws||ws.readyState!=1)return;const f=e.inputBuffer.getChannelData(0),o=new Int16Array(f.length);for(let k=0;k<f.length;k++)o[k]=Math.max(-1,Math.min(1,f[k]))*32767;ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(o.buffer),mimeType:'audio/pcm;rate=16000'}}}))};src.connect(pr);pr.connect(ac.destination);
+   ws.send(JSON.stringify({realtimeInput:{text:'Saludá brevemente y preguntá cómo me llamo.'}}))}
+  const sc=m.serverContent;if(sc){
+   if(sc.interrupted){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];nt=0}
+   (sc.modelTurn?.parts||[]).forEach(x=>{if(x.inlineData?.data)play(x.inlineData.data)});
+   if(sc.inputTranscription?.text){lin+=sc.inputTranscription.text;$('me').textContent='Vos: '+lin}
+   if(sc.outputTranscription?.text){lout+=sc.outputTranscription.text;$('bub').textContent=lout;$('mt').textContent=lout}
+   if(sc.turnComplete){if(lin)log(lin,'u');if(lout)log(lout,'a');lin=lout=''}}
+  if(m.toolCall)ws.send(JSON.stringify({toolResponse:{functionResponses:m.toolCall.functionCalls.map(c=>({id:c.id,name:c.name,response:{result:run(c.name,c.args||{})}}))}}))};
+ ws.onerror=()=>{show('No pude conectar la voz. Escribime y seguimos por acá 😊'+dbg('error de conexión'))};ws.onclose=()=>stopLive()}
+function stopLive(){try{ws&&ws.close()}catch(e){}ws=null;try{pr&&pr.disconnect()}catch(e){}pr=null;st&&st.getTracks().forEach(t=>t.stop());st=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{ac&&ac.close()}catch(e){}ac=null;$('mic').classList.remove('live');$('adv').classList.remove('speaking');paint()}
+$('mic').onclick=()=>ws?stopLive():startLive();
+/* ---------- arranque ---------- */
+(async()=>{let o={};try{if(location.hash=='#preview')o=JSON.parse(ls('cfg')||'{}');else{const r=await fetch('config.json?'+Date.now());if(r.ok)o=await r.json()}}catch(e){}
+ C=Object.assign({},DEF,o);if(!Array.isArray(C.plans)||!C.plans.length)C.plans=DEF.plans;
+ PL=C.plans.map(x=>({c:+x.c,e:Array.from({length:Math.max(1,+x.ne||1)},()=>Math.round(x.ent/Math.max(1,+x.ne||1))),q:+x.q,tg:x.tag||'',x:x.note||''}));
+ paint();makeFlow();build();plans();render();
+ hist=[{role:'user',parts:[{text:'Hola'}]},{role:'model',parts:[{text:greet()+' '+FLOW[0].q}]}];
+ await sleep(900);say(greet());say(FLOW[0].q);ask()})();
+</script></body></html>
+
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración · Asesor IA</title>
+<style>
+:root{box-sizing:border-box;--bg:#f2f4f9;--card:#fff;--tx:#0d1424;--mut:#5a6578;--line:#e3e8f1;--acc:#2563eb;--ok:#0fa968;--bad:#ef4444;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e16;--card:#141a26;--tx:#edf0f7;--mut:#9aa5b9;--line:#242c3d;--acc:#5b9bff;--ok:#34d399}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,#0a1736,#1e47d6);color:#fff;padding:22px 18px}header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;opacity:.8;font-size:.9rem}
+main{max-width:760px;margin:-14px auto 0;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(10,20,50,.06)}
+h2{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+label{display:block;font-size:.8rem;color:var(--mut);margin-top:10px}
+input,select,textarea{width:100%;font:inherit;font-size:.92rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--tx);margin-top:3px}
+textarea{min-height:110px;resize:vertical}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hint{font-size:.76rem;color:var(--mut);margin-top:5px}
+.prow{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.prow b{font-size:.85rem}
+.bt{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}button.g{background:var(--bg);color:var(--tx);border:1px solid var(--line)}
+.msg{font-size:.85rem;margin-top:10px;color:var(--ok)}.err{color:var(--bad)}
+#lock{max-width:380px;margin:60px auto;padding:0 14px}
+@media(max-width:560px){.r2,.r3{grid-template-columns:1fr}}
+</style></head><body>
+<div id="lock"><div class="card"><h2>🔐 Acceso administrador</h2><label id="plb"></label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><div class="msg err" id="pmsg"></div><div class="bt" style="margin-top:12px"><button id="pok">Entrar</button></div></div></div>
+
+<div id="app" style="display:none">
+<header><h1>⚙️ Administración del asesor IA</h1><p>Configurá la conexión, el vendedor y los planes. Luego descargá config.json y subilo junto a index.html.</p></header>
+<main>
+<section class="card"><h2>Agencia</h2><label>Nombre de la agencia<input id="brand"></label><label>WhatsApp (código de país, sin + ni espacios)<input id="wa" inputmode="numeric" placeholder="5493541123456"></label></section>
+
+<section class="card"><h2>Vendedor IA</h2>
+<div class="r2"><label>Nombre<input id="name"></label><label>Género<select id="gender"><option value="f">Mujer (asesora)</option><option value="m">Hombre (asesor)</option></select></label></div>
+<label>Voz natural (Gemini Live)<select id="voice"><optgroup label="Voces femeninas"><option>Kore</option><option>Aoede</option><option>Leda</option><option>Zephyr</option><option>Callirrhoe</option><option>Autonoe</option><option>Despina</option><option>Sulafat</option></optgroup><optgroup label="Voces masculinas"><option>Puck</option><option>Charon</option><option>Fenrir</option><option>Orus</option><option>Enceladus</option><option>Iapetus</option><option>Algieba</option><option>Schedar</option></optgroup></select></label>
+<div class="hint">Probá las voces en Google AI Studio y elegí la que mejor suene en español.</div>
+<label>Personalidad<select id="persona"><option value="cercana">Cercana y cálida</option><option value="profesional">Profesional y formal</option><option value="dinamica">Dinámica y entusiasta</option><option value="consultiva">Tranquila y consultiva</option></select></label>
+<label>Instrucciones extra y conocimiento del negocio<textarea id="extra" placeholder="Ej: Atendemos de lunes a viernes de 9 a 18. Ofrecer siempre una visita a la agencia."></textarea></label>
+<div class="hint">Ya viene incluido: las cuotas no se adelantan (se podría evaluar en el camino), conviene empezar cuanto antes y el retiro se da al pagar la última cuota.</div></section>
+
+<section class="card"><h2>Planes</h2><div id="plans"></div><div class="hint">Dejá la cuota vacía para quitar un plan. La entrada se divide en partes iguales según los pagos.</div></section>
+
+<section class="card"><h2>Conexión con Gemini</h2>
+<label>API key de Gemini<input id="key" type="password" autocomplete="off" placeholder="AIza…"></label>
+<div class="r2"><label>Modelo de chat<input id="mchat"></label><label>Modelo de voz (Live)<input id="mlive"></label></div>
+<div class="hint">Sin API key, el asesor funciona igual en modo guiado (sin IA libre ni voz).</div></section>
+
+<section class="card"><h2>Publicar</h2>
+<div class="bt"><button id="save">Guardar para vista previa</button><button class="g" id="prev">Ver vista previa</button><button id="dl">⬇ Descargar config.json</button><button class="g" id="imp">Cargar config.json</button><input type="file" id="file" accept=".json" style="display:none"></div>
+<div class="msg" id="msg"></div>
+<div class="hint"><b>Cómo se publica:</b> subí index.html, admin.html y el config.json descargado a la misma carpeta de tu hosting. "Guardar" y "Vista previa" solo valen en este navegador.<br><b>Ojo:</b> config.json es un archivo público: quien lo abra puede ver la API key. Para producción, lo seguro es un servidor que guarde la clave y entregue tokens temporales. El PIN solo oculta este panel; no es una protección real.</div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+const DEF={key:'',mchat:'gemini-3.8-flash',mlive:'gemini-3.1-flash-live-preview',wa:'',brand:'Tu Agencia',name:'Lucía',gender:'f',voice:'Kore',persona:'cercana',extra:'',plans:[
+ {c:230000,ent:500000,ne:2,q:7,tag:'Cuota más baja',note:''},{c:410000,ent:850000,ne:2,q:5,tag:'Equilibrado',note:''},
+ {c:610000,ent:1300000,ne:2,q:3,tag:'Más rápido',note:'Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones.'}]};
+const hs=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+let base={},pinHash='';
+const F=['brand','wa','name','gender','voice','persona','extra','key','mchat','mlive'];
+function fill(c){c={...DEF,...c};F.forEach(k=>$(k).value=c[k]??'');const pl=[...(c.plans||[])];while(pl.length<3)pl.push({});
+ $('plans').innerHTML=pl.slice(0,3).map((x,k)=>`<div class="prow"><b>Plan ${k+1}</b><div class="r3"><label>Cuota ($)<input data-k="c" data-i="${k}" inputmode="numeric" value="${x.c||''}"></label><label>Entrada total ($)<input data-k="ent" data-i="${k}" inputmode="numeric" value="${x.ent||''}"></label><label>Pagos de entrada<select data-k="ne" data-i="${k}"><option ${x.ne==1?'selected':''}>1</option><option ${(x.ne||2)==2?'selected':''}>2</option></select></label></div><div class="r2"><label>Cantidad de cuotas<input data-k="q" data-i="${k}" inputmode="numeric" value="${x.q||''}"></label><label>Etiqueta<input data-k="tag" data-i="${k}" value="${x.tag||''}"></label></div><label>Nota o condición especial<input data-k="note" data-i="${k}" value="${x.note||''}"></label></div>`).join('')}
+function read(){const o={};F.forEach(k=>o[k]=$(k).value.trim());o.wa=o.wa.replace(/\D/g,'');const pl=[];
+ document.querySelectorAll('#plans .prow').forEach((r,k)=>{const g=n=>r.querySelector(`[data-k="${n}"]`).value.trim();const c=+g('c').replace(/\D/g,'');if(c>0)pl.push({c,ent:+g('ent').replace(/\D/g,'')||0,ne:+g('ne')||2,q:+g('q')||1,tag:g('tag'),note:g('note')})});
+ o.plans=pl.length?pl:DEF.plans;o.pin=pinHash;return o}
+$('gender').onchange=()=>{const f=$('gender').value!='m';if(['Lucía','Mateo',''].includes($('name').value.trim()))$('name').value=f?'Lucía':'Mateo';$('voice').value=f?'Kore':'Puck'};
+$('save').onclick=()=>{ls('cfg',JSON.stringify(read()));$('msg').textContent='✔ Guardado en este navegador. Abrí la vista previa para verlo.'};
+$('prev').onclick=()=>{ls('cfg',JSON.stringify(read()));window.open('index.html#preview','_blank')};
+$('dl').onclick=()=>{const b=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='config.json';a.click();$('msg').textContent='✔ config.json descargado. Subilo a la misma carpeta que index.html.'};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const c=JSON.parse(await e.target.files[0].text());if(c.pin)pinHash=c.pin;fill(c);$('msg').textContent='✔ Configuración cargada.'}catch(x){$('msg').textContent='No pude leer ese archivo.';$('msg').className='msg err'}};
+function enter(){$('lock').style.display='none';$('app').style.display='block'}
+async function boot(){let c={};try{const r=await fetch('config.json?'+Date.now());if(r.ok)c=await r.json()}catch(e){}
+ try{const l=JSON.parse(ls('cfg')||'null');if(l)c=l}catch(e){}
+ base=c;pinHash=c.pin||ls('apin')||'';fill(c);
+ $('plb').textContent=pinHash?'Ingresá tu PIN de administrador':'Creá un PIN de administrador (mínimo 4 caracteres)'}
+$('pok').onclick=()=>{const v=$('pin').value.trim();if(!pinHash){if(v.length<4){$('pmsg').textContent='Mínimo 4 caracteres';return}pinHash=hs(v);ls('apin',pinHash)}else if(hs(v)!==pinHash){$('pmsg').textContent='PIN incorrecto';return}enter()};
+$('pin').onkeydown=e=>{if(e.key=='Enter')$('pok').click()};
+boot();
+</script></body></html>
