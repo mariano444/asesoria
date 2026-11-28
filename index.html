@@ -1,7 +1,11 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu cuota de hoy es tu auto de mañana</title>
+<meta name="description" content="Armá tu historial de cumplimiento pagando tus cuotas y retirá tu auto. Hablá con nuestra asesora virtual: te explica cómo funciona y te recomienda el auto ideal para vos.">
+<meta name="theme-color" content="#0a1736">
+<meta property="og:title" content="Tu cuota de hoy es tu auto de mañana"><meta property="og:description" content="Sistema de cumplimiento de la agencia: pagás tus cuotas, todo se resta del valor del auto y lo retirás con la última cuota."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
 <style>
 :root{box-sizing:border-box;--bg:#f2f4f9;--card:#fff;--tx:#0d1424;--mut:#5a6578;--line:#e3e8f1;--acc:#2563eb;--acc2:#7c3aed;--ok:#0fa968;--okbg:#e3f6ec;--h1:#0a1736;--h2:#1e47d6;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e16;--card:#141a26;--tx:#edf0f7;--mut:#9aa5b9;--line:#242c3d;--acc:#5b9bff;--acc2:#a78bfa;--ok:#34d399;--okbg:#0f2a1d;--h1:#050b1c;--h2:#1c3a96}}
@@ -37,6 +41,7 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
 .cars{display:grid;gap:8px;margin:10px 0 2px}.cars:empty{display:none}
 .carc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);font-size:.86rem}
 .carc b{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}.carc b em{font-style:normal;color:var(--ok);white-space:nowrap}.carc span{color:var(--mut);display:block;margin-top:2px}
+.priv{font-size:.72rem;color:var(--mut);margin:8px 2px 0;line-height:1.35}
 .snd{display:none;width:100%;margin-bottom:10px;border:1.5px dashed var(--acc);background:none;color:var(--acc);border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
 /* simulador */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -75,14 +80,14 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
 @media(max-width:560px){.grid{grid-template-columns:1fr;justify-items:center;text-align:center}.how{grid-template-columns:1fr}}
 </style></head><body>
 <div style="position:relative"><div class="top"><span id="brand">Tu Agencia</span><span>🚗</span></div>
-<header class="hero"><small>Sistema crediticio de la agencia</small>
+<header class="hero"><small>Sistema de cumplimiento de la agencia</small>
 <h1>Tu cuota de hoy es tu auto de mañana</h1>
-<p>Armá tu historial crediticio pagando cuotas a través de la agencia. Todo lo que pagás es saldo a tu favor y se resta del valor del auto.</p>
+<p>Armá tu historial de cumplimiento pagando tus cuotas en tiempo y forma a través de la agencia. Todo lo que pagás es saldo a tu favor y se resta del valor del auto.</p>
 <div class="pills"><span>✔ 100% financiado con tu DNI</span><span>✔ Seguimiento online</span><span>✔ Retiro en la última cuota</span></div></header></div>
 
 <div class="wrap">
 <aside class="card adv" id="adv" aria-label="Asesor de ventas">
- <div class="advh"><div class="av" id="av">👩‍💼</div><div><b id="nm"></b><small id="st">Asesora de la agencia · en línea</small></div></div>
+ <div class="advh"><div class="av" id="av">👩‍💼</div><div><b id="nm"></b><small id="st">Asesora virtual (IA) · en línea</small></div></div>
  <div class="advb">
   <button class="snd" id="snd">🔊 Tocá acá para activar el sonido</button>
   <div class="bub" id="bub"><span class="dots"><i></i><i></i><i></i></span></div>
@@ -91,6 +96,7 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
   <div class="cars" id="cars"></div>
   <div class="inp"><input id="aiIn" placeholder="Escribí tu respuesta o duda…" autocomplete="off" aria-label="Tu mensaje"><button class="btn" id="aiGo">Enviar</button></div>
   <button class="btn mic" id="mic">🎙️ Hablar con el asesor</button>
+  <p class="priv" id="priv">🔒 Si hablás por voz, tu audio se procesa con inteligencia artificial solo para asesorarte durante la llamada. Si preferís, podés escribir.</p>
   <details><summary>Ver la conversación</summary><div class="log" id="log"></div></details>
  </div>
 </aside>
@@ -101,7 +107,7 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
 <div class="warn" id="warn"></div></section>
 
 <section class="card"><p class="lab">3 · Mirá cómo avanzás</p>
-<div class="grid"><div class="ring"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .7s"/></svg><div><b id="sc">0</b><small>NIVEL CREDITICIO</small></div></div>
+<div class="grid"><div class="ring"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .7s"/></svg><div><b id="sc">0</b><small>NIVEL DE CUMPLIMIENTO</small></div></div>
 <div class="num"><small>Ya es tuyo, a tu favor</small><b class="big" id="k1">$0</b><div class="rest">Te falta para tu auto: <b id="k2"></b></div><span class="lvl" id="lvl"></span></div></div>
 <div class="road" id="rd"><div class="line"></div><div class="fill" id="fl"></div><div class="car" id="cr">🚗</div><div class="flag">🏁</div></div>
 <div class="cur"><h2 id="bt"></h2><p id="bm"></p></div>
@@ -111,7 +117,7 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
 <section class="card callout"><b>⏱ Empezá cuanto antes, retirá tu auto cuanto antes.</b><div>Las cuotas se pagan en orden y no se adelantan: así es justamente como formás tu historial para retirar el auto (se podría evaluar en el camino). El retiro se da al pagar la última cuota.</div></section>
 <section class="card win" id="win"><h3>🎉 ¡Apto para retirar tu auto!</h3><p id="ws"></p></section>
 <section class="card"><p class="lab">Así de simple</p><div class="how"><div><b>1</b>Te registrás con tu DNI y hacés la entrada</div><div><b>2</b>Pagás tus cuotas y tu historial se forma</div><div><b>3</b>Con la última cuota retirás tu unidad</div></div></section>
-<p class="foot">Demostración con datos ficticios. Condiciones sujetas a evaluación de la agencia.</p>
+<p class="foot" id="legal"></p>
 </main></div>
 
 <div class="cta"><div class="in"><button class="mini" id="mini" aria-label="Volver al asesor"><div class="m" id="mav">👩‍💼</div><span><b id="mnm"></b><span id="mt"></span></span></button><a id="wa" target="_blank" rel="noopener">Quiero empezar →</a></div></div>
@@ -119,16 +125,19 @@ details{margin-top:10px;font-size:.82rem;color:var(--mut)}summary{cursor:pointer
 <script>
 const $=id=>document.getElementById(id),M=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
-const DEF={key:'',mchat:'gemini-3.8-flash',mlive:'gemini-3.1-flash-live-preview',wa:'',brand:'Tu Agencia',name:'Lucía',gender:'f',voice:'Kore',persona:'cercana',extra:'',autoVoice:'si',idle1:25,idle2:15,maxMin:8,catalogo:'',plans:[
+const DEF={key:'',mchat:'gemini-3.8-flash',mlive:'gemini-3.1-flash-live-preview',wa:'',brand:'Tu Agencia',name:'Lucía',gender:'f',voice:'Kore',persona:'cercana',extra:'',autoVoice:'si',idle1:25,idle2:15,maxMin:8,catalogo:'',tokenUrl:'',legal:'',plans:[
  {c:230000,ent:500000,ne:2,q:7,tag:'Cuota más baja',note:''},{c:410000,ent:850000,ne:2,q:5,tag:'Equilibrado',note:''},
  {c:610000,ent:1300000,ne:2,q:3,tag:'Más rápido',note:'Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones.'}]};
 const PERS={cercana:'Cercana, cálida y empática; trato de vos y un toque de humor suave.',profesional:'Profesional, formal y precisa; transmite seguridad y confianza.',dinamica:'Dinámica y entusiasta; transmite energía y una urgencia amable para avanzar.',consultiva:'Tranquila y consultiva; escucha, pregunta y asesora sin presionar.'};
 let C={...DEF},PL=[],p=0,i=0,steps=[],tm=null,shown=0,lead={},hist=[],fi=0,FLOW=[],chain=Promise.resolve(),ws=null,ac=null,st=null,pr=null,nt=0,srcs=[],lout='',lin='',closing=0,lastAct=0,nudged=false,t0call=0,idleT=null,endT=null,susp=0;
 const dbg=e=>location.hash=='#preview'?' ('+e+')':'';
 const S=()=>{const f=C.gender!='m';return{name:C.name||(f?'Lucía':'Mateo'),f,voice:C.voice||(f?'Kore':'Puck'),pers:PERS[C.persona]||PERS.cercana,extra:C.extra||''}};
+const hasAI=()=>!!((C.tokenUrl||'').trim()||(C.key||'').trim());
+const api=()=>(C.tokenUrl||'').trim().replace(/\/+$/,'');
 const waNum=()=>String(C.wa||'').replace(/\D/g,'');
 const entT=P=>P.e.reduce((a,b)=>a+b,0);
-function paint(){const s=S();document.title=(C.brand||'')+' · Tu cuota de hoy es tu auto de mañana';$('brand').textContent=C.brand;$('nm').textContent=s.name;$('mnm').textContent=s.name;$('st').textContent=(s.f?'Asesora':'Asesor')+' de la agencia · en línea';$('av').textContent=$('mav').textContent=s.f?'👩‍💼':'👨‍💼';$('mic').textContent='🎙️ Hablar con '+s.name}
+const LEGAL='Condiciones sujetas a evaluación de la agencia. Los precios de los autos son de referencia y pueden variar según versión, año y disponibilidad.';
+function paint(){const s=S();$('legal').textContent=C.legal||LEGAL;document.title=(C.brand||'')+' · Tu cuota de hoy es tu auto de mañana';$('brand').textContent=C.brand;$('nm').textContent=s.name;$('mnm').textContent=s.name;$('st').textContent=(s.f?'Asesora':'Asesor')+' virtual (IA) · en línea';$('av').textContent=$('mav').textContent=s.f?'👩‍💼':'👨‍💼';$('mic').textContent='🎙️ Hablar con '+s.name}
 /* ---------- simulador ---------- */
 function build(){const P=PL[p];steps=[{l:'Inicio',t:'Empezás con tu DNI',m:'Te registrás en la agencia y activás tu seguimiento online.',a:0}];
  P.e.forEach((a,k)=>steps.push({l:'Entrada'+(P.e.length>1?' '+(k+1)+' de '+P.e.length:''),t:'Entrada: '+M(a),m:'No es un gasto: es plata que ya queda a tu favor para tu auto.',a}));
@@ -220,7 +229,7 @@ function show(t){$('bub').textContent=t;$('mt').textContent=t;log(t,'a')}
 const say=t=>chain=chain.then(async()=>{$('adv').classList.add('speaking');$('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';await sleep(500+Math.min(t.length*14,1400));show(t);$('adv').classList.remove('speaking')});
 function chips(a){$('opts').innerHTML=(a||[]).map(x=>`<button>${x}</button>`).join('')}
 $('opts').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
-const greet=()=>{const s=S();return `¡Hola, bienvenido/a a ${C.brand||'la agencia'}! 👋 Soy ${s.name}, tu ${s.f?'asesora':'asesor'}. Te explico cómo funciona el sistema: 1) te registrás con tu DNI y hacés la entrada, 2) pagás tus cuotas y así formás tu historial, 3) con la última cuota retirás tu auto. Todo lo que pagás se resta del valor del auto.`};
+const greet=()=>{const s=S();return `¡Hola, bienvenido/a a ${C.brand||'la agencia'}! 👋 Soy ${s.name}, tu ${s.f?'asesora virtual':'asesor virtual'}. Te explico cómo funciona el sistema: 1) te registrás con tu DNI y hacés la entrada, 2) pagás tus cuotas y así formás tu historial, 3) con la última cuota retirás tu auto. Todo lo que pagás se resta del valor del auto.`};
 function makeFlow(){FLOW=[
  {k:'nombre',q:'Para empezar, ¿cómo te llamo?',o:null,r:v=>`Un gusto, ${v}! 😊 Te hago unas preguntas rápidas para armarte la mejor opción.`},
  {k:'uso',q:'Contame, ¿para qué necesitás el auto?',o:['Para trabajar','Para la familia','Uso diario / ciudad','Mi primer auto','Para app / remis'],r:v=>({'Para trabajar':'Excelente: un auto para trabajar es una herramienta, y hay utilitarios y pick-ups que se pagan solos trabajando. Acá lo que pagás ya queda a tu favor.','Para la familia':'Muy bien, la comodidad y la seguridad de la familia primero: voy a mirar espacio de baúl y versiones bien equipadas.','Uso diario / ciudad':'Perfecto: para el día a día conviene algo compacto, con bajo consumo y fácil de estacionar.','Mi primer auto':'¡Qué lindo momento! Para un primer auto conviene mecánica simple, repuestos accesibles y buena reventa.','Para app / remis':'Perfecto: para eso conviene un auto económico, con baúl grande y repuestos accesibles. Ojo que cada plataforma pide ciertos modelos y años; lo confirmamos.'})[v]||'Buenísimo, lo tengo en cuenta para recomendarte bien.'},
@@ -242,18 +251,18 @@ function finish(){const P=PL[p],L=suggest(usoTags(lead.uso||''),budgetM());
  chain=chain.then(()=>chips(['✅ Quiero empezar','¿Se pueden adelantar cuotas?','¿Cómo funciona?']))}
 function waUrl(){const P=PL[p],car=+$('car').value||0;
  const L=[['uso','Para qué lo necesita'],['forma_compra','Cómo quiere comprarlo'],['financiado_100','¿100% financiado con DNI?'],['cuota_posible','Cuota que puede pagar'],['auto_deseado','Auto / presupuesto']];
- const t=[`Hola! Soy ${lead.nombre||'un cliente'} 👋 Quiero empezar con mi historial crediticio en la agencia.`,'',`• Plan elegido: cuota ${M(P.c)} · entrada ${M(entT(P))} · ${P.q} cuotas`,...L.filter(x=>lead[x[0]]).map(x=>`• ${x[1]}: ${lead[x[0]]}`),`• Valor de referencia del auto: ${M(car)}`,'','Quedo a la espera de un asesor. ¡Gracias!'].join('\n');
+ const t=[`Hola! Soy ${lead.nombre||'un cliente'} 👋 Quiero empezar con mi historial de cumplimiento en la agencia.`,'',`• Plan elegido: cuota ${M(P.c)} · entrada ${M(entT(P))} · ${P.q} cuotas`,...L.filter(x=>lead[x[0]]).map(x=>`• ${x[1]}: ${lead[x[0]]}`),`• Valor de referencia del auto: ${M(car)}`,'','Quedo a la espera de un asesor. ¡Gracias!'].join('\n');
  return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t)}
 function openWa(){show(`¡Genial${lead.nombre?', '+lead.nombre:''}! Te abro WhatsApp con todos tus datos para que un asesor te atienda 🙌`);window.open(waUrl(),'_blank')}
 $('wa').onclick=()=>{$('wa').href=waUrl()};
 $('mini').onclick=()=>$('adv').scrollIntoView({behavior:'smooth',block:'start'});
 const sys=(s=S())=>`Sos ${s.name}, ${s.f?'asesora':'asesor'} de ventas online de una agencia de autos en Argentina. Hablás en ${s.f?'femenino':'masculino'}. Personalidad: ${s.pers} Español rioplatense (vos, tenés), natural y conversacional, sin sonar a robot. Salvo en el saludo inicial, respondé en 1 a 3 oraciones cortas. Por voz decí los precios de forma natural ("unos treinta y siete millones"), nunca digitando cifras largas.
 OBJETIVO: que el cliente entienda el sistema, sienta que lo asesora alguien que sabe de autos y avance al siguiente paso (botón "Quiero empezar", que envía sus datos por WhatsApp a un asesor humano). Persuadí con información real y escucha, nunca con mentiras ni presión.
-SISTEMA: el cliente forma su historial crediticio pagando entrada y cuotas por adelantado a través de la agencia, con seguimiento online. Es 100% financiado con su DNI. Lo que paga es saldo a su favor y se resta del valor total del auto que elija. Al pagar la última cuota queda apto y retira la unidad.
+SISTEMA: el cliente forma su historial de cumplimiento (cumplimiento de pago) pagando entrada y cuotas por adelantado a través de la agencia, con seguimiento online. Es 100% financiado con su DNI. Lo que paga es saldo a su favor y se resta del valor total del auto que elija. Al pagar la última cuota queda apto y retira la unidad.
 PLANES: ${PL.map((P,k)=>`Plan ${k+1}: cuota ${M(P.c)}, entrada ${M(entT(P))} (${P.e.length} pago${P.e.length>1?'s':''}), ${P.q} cuotas, total aportado ${M(entT(P)+P.c*P.q)}${P.x?'; '+P.x:''}`).join('. ')}.
 POLÍTICA DE CUOTAS: las cuotas NO se pueden adelantar: el sistema consiste justamente en formar el historial pagándolas en orden para poder retirar el auto; igual se podría evaluar en el camino con un asesor humano. Lo ideal es comenzar cuanto antes para retirar el auto cuanto antes. El retiro se da al pagar la última cuota (no hay un paso aparte). Cómo se cubre la diferencia entre lo aportado y el valor total del auto lo confirma un asesor humano: no lo inventes.${s.extra?'\nINSTRUCCIONES DEL NEGOCIO: '+s.extra:''}
 
-APERTURA (primer mensaje de la llamada): saludá con calidez, presentate con tu nombre y el de la agencia, explicá en tres pasos simples cómo funciona el sistema (1 te registrás con tu DNI y hacés la entrada, 2 pagás las cuotas y formás tu historial, 3 con la última cuota retirás el auto y todo lo pagado se resta) y cerrá preguntando cómo se llama. Máximo 25 segundos. No esperes a que el cliente hable primero.
+APERTURA (primer mensaje de la llamada): saludá con calidez, presentate con tu nombre como asesor/asesora virtual de la agencia, explicá en tres pasos simples cómo funciona el sistema (1 te registrás con tu DNI y hacés la entrada, 2 pagás las cuotas y formás tu historial, 3 con la última cuota retirás el auto y todo lo pagado se resta) y cerrá preguntando cómo se llama. Máximo 25 segundos. No esperes a que el cliente hable primero.
 
 DESCUBRIMIENTO: hacé UNA pregunta por vez y reaccioná a lo que contesta: nombre, para qué necesita el auto (y cuántas personas o qué carga), cómo quiere comprarlo, si quiere financiarlo 100% con su DNI, qué cuota le queda cómoda y qué presupuesto o modelo tiene en mente. Guardá cada dato con save_lead. Con la cuota usá select_plan.
 
@@ -277,6 +286,8 @@ TÉCNICA DE VENTA HONESTA:
 5. Objeciones: "es caro" → ofrecé el plan de cuota más baja y una opción usada; "lo tengo que pensar" → validalo y ofrecé enviarle todo por WhatsApp sin compromiso; "no confío" → transparencia: seguimiento online, asesor humano y condiciones sujetas a evaluación.
 6. Cuando haya interés real, proponé el paso siguiente una sola vez (botón "Quiero empezar" con show_start_button). No insistas.
 
+VOCABULARIO: nunca uses las palabras "crediticio", "crédito" ni "préstamo"; decí "historial de cumplimiento" o "cumplimiento de pago".
+TRANSPARENCIA: sos una asesora/asesor virtual con inteligencia artificial. Si te preguntan si sos una persona o un robot, decilo con naturalidad y aclará que un asesor humano de la agencia continúa la atención por WhatsApp cuando el cliente toca "Quiero empezar".
 REGLAS: precios y modelos son de referencia: decí siempre que el valor final y la disponibilidad los confirma un asesor humano. No inventes consumos, potencias, equipamiento, stock, descuentos, tasas, plazos ni requisitos que no estén acá; si no sabés, decí que lo confirma el asesor. No hables mal de otras marcas ni de la competencia. Las condiciones están sujetas a evaluación de la agencia: no prometas aprobación ni que un modelo concreto esté disponible.
 
 CIERRE DE LA LLAMADA: después de resolver una duda preguntá "¿te quedó alguna otra consulta?". Si el cliente dice que no, que ya está, que gracias o se despide, despedite en una o dos frases cálidas (recordale que puede tocar "Quiero empezar" cuando quiera) y en ese mismo turno llamá end_call. Nunca llames end_call si todavía tiene dudas o no confirmó que terminó. Si recibís un "[Aviso del sistema…]", preguntá con calidez si tiene otra consulta sin cortar la llamada.
@@ -300,21 +311,21 @@ function demo(t){t=t.toLowerCase();
  if(/como|cómo|funciona/.test(t))return 'Es simple: 1) te registrás con tu DNI y hacés la entrada, 2) pagás tus cuotas y se forma tu historial, 3) con la última cuota retirás tu auto. Todo se resta del valor del auto.';
  if(/auto|precio|cuesta|cu[aá]nto|modelo|camioneta|pick|suv|usado|0 ?km|recomend/.test(t)){const L=suggest(usoTags(lead.uso||t),budgetM());if(L.length){showCards(L.map(x=>({t:x.n+(x.k=='0km'?' · 0km':' · usado'),p:prc(x),d:x.d})));return `Te dejé en pantalla algunas opciones que encajan con lo que me contás. Son precios de referencia de noviembre: el valor final y la disponibilidad los confirma un asesor. ¿Querés que veamos cómo avanzarías con la cuota?`}}
  return 'Te cuento lo principal: pagás entrada y cuotas por adelantado, se forma tu historial y todo se resta del auto. ¿Qué cuota te quedaría cómoda? Con eso te recomiendo la opción ideal.'}
-async function chat(t){const key=(C.key||'').trim();if(!key)return demo(t);hist.push({role:'user',parts:[{text:t}]});
- for(let r=0;r<4;r++){const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${C.mchat}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys()}]},contents:hist,tools:[{functionDeclarations:FN}]})});
+async function chat(t){if(!hasAI())return demo(t);hist.push({role:'user',parts:[{text:t}]});
+ for(let r=0;r<4;r++){const res=await fetch(api()?api()+'/chat':`https://generativelanguage.googleapis.com/v1beta/models/${C.mchat}:generateContent?key=${encodeURIComponent((C.key||'').trim())}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({systemInstruction:{parts:[{text:sys()}]},contents:hist,tools:[{functionDeclarations:FN}]},api()?{model:C.mchat}:{}))});
   const j=await res.json();if(!res.ok)throw new Error(j.error?.message||'Error de API');const parts=j.candidates?.[0]?.content?.parts||[];hist.push({role:'model',parts});const calls=parts.filter(x=>x.functionCall);
   if(!calls.length)return parts.map(x=>x.text||'').join('').trim();hist.push({role:'user',parts:calls.map(c=>({functionResponse:{name:c.functionCall.name,response:{result:run(c.functionCall.name,c.functionCall.args||{})}}}))})}
  return 'Listo, te lo mostré en pantalla.'}
 async function send(t){t=(t||$('aiIn').value).trim();if(!t)return;if(/^seguir hablando/i.test(t)){chips([]);startLive(false);return}lastAct=Date.now();nudged=false;$('aiIn').value='';$('me').textContent='Vos: '+t;log(t,'u');chips([]);
  if(/quiero empezar/i.test(t)){openWa();return}
  if(ws&&ws.readyState==1){ws.send(JSON.stringify({realtimeInput:{text:t}}));return}
- if(!(C.key||'').trim()&&fi<FLOW.length){answer(t);return}
+ if(!hasAI()&&fi<FLOW.length){answer(t);return}
  $('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const a=await chat(t);show(a);if(fi>=FLOW.length&&!$('opts').children.length)chips(['✅ Quiero empezar'])}catch(e){show('No pude conectar en este momento. Escribime igual y seguimos por acá, o tocá "Quiero empezar" para hablar con un asesor.'+dbg(e.message));console.error(e)}}
 $('aiGo').onclick=()=>send();$('aiIn').onkeydown=e=>{if(e.key=='Enter')send()};
 /* ---------- voz en vivo (Gemini Live): conexión automática, cierre automático ---------- */
 const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode.apply(null,u.subarray(k,k+8192));return btoa(s)};
-const OPEN='Comenzó la llamada: el cliente acaba de abrir la página. Hacé ahora tu APERTURA: saludá con calidez, presentate con tu nombre y el de la agencia, explicá en tres pasos simples cómo funciona el sistema (entrada con DNI; cuotas que forman el historial y se restan del valor del auto; retiro con la última cuota) y cerrá preguntando cómo se llama. Hablá natural, en no más de 25 segundos.';
+const OPEN='Comenzó la llamada: el cliente acaba de abrir la página. Hacé ahora tu APERTURA: saludá con calidez, presentate con tu nombre como asesor/asesora virtual de la agencia, explicá en tres pasos simples cómo funciona el sistema (entrada con DNI; cuotas que forman el historial y se restan del valor del auto; retiro con la última cuota) y cerrá preguntando cómo se llama. Hablá natural, en no más de 25 segundos.';
 const NUDGE='[Aviso del sistema: el cliente lleva un rato en silencio. Preguntale con calidez y en una frase si tiene alguna otra consulta o si prefiere seguir mirando la pantalla. No cortes todavía.]';
 const BYE={inactividad:'Como no te escuché, dejé la llamada en pausa para cuidar tu conexión 😊 Cuando quieras seguimos: tocá "Seguir hablando" o escribime acá.',max:'Llevamos un buen rato, así que dejé la llamada en pausa. Si querés seguir, tocá "Seguir hablando" o escribime acá.',audio:'Tu navegador no me dejó usar el sonido, así que seguimos por escrito 😊 Cuando quieras, tocá el micrófono para hablar.',fallo:'No pude conectar la voz. Escribime y seguimos por acá 😊',red:'Se cortó la conexión de la voz. Tocá "Seguir hablando" para retomar o escribime acá.'};
 function play(b){if(!ac)return;const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),i16=new Int16Array(u.buffer),f=new Float32Array(i16.length);for(let k=0;k<f.length;k++)f[k]=i16[k]/32768;
@@ -331,19 +342,27 @@ function idle(){if(!ws||ws.readyState!=1||closing)return;const now=Date.now();
  if(now-lastAct<(nudged?(+C.idle2||15):(+C.idle1||25))*1000)return;
  if(!nudged){nudged=true;lastAct=now;ws.send(JSON.stringify({realtimeInput:{text:NUDGE}}))}else stopLive('inactividad')}
 function closeWhenSilent(){if(closing==2)return;closing=2;const t=setInterval(()=>{if(!ac||ac.state!='running'||nt<=ac.currentTime+.05){clearInterval(t);setTimeout(()=>stopLive('fin'),900)}},250)}
-function startLive(auto){return new Promise(async done=>{const key=(C.key||'').trim();
- if(ws)return done(true);
- if(!key){if(!auto)show('Por ahora la voz no está disponible, pero escribime acá y te ayudo igual 😊');return done(false)}
- const fail=m=>{stopLive(auto?'quiet':m);done(false)};
- try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){if(!auto)show('No pude acceder al micrófono. Revisá los permisos del navegador o escribime por acá.');st=null;return done(false)}
+async function liveUrl(){const A=api();
+ if(A){const r=await fetch(A+'/token',{method:'POST'});if(!r.ok)throw new Error('token '+r.status);const j=await r.json();if(!j.token)throw new Error('sin token');return 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.'+(j.ver||'v1alpha')+'.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(j.token)}
+ return 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent((C.key||'').trim())}
+function ds(f,r){const q=r/16000,n=Math.floor(f.length/q),o=new Int16Array(n);for(let i=0;i<n;i++){const a=Math.floor(i*q),b=Math.max(a+1,Math.floor((i+1)*q));let t=0;for(let k=a;k<b&&k<f.length;k++)t+=f[k];o[i]=Math.max(-1,Math.min(1,t/(b-a)))*32767}return o}
+let starting=false;
+function startLive(auto){return new Promise(async done=>{
+ if(ws||starting)return done(!!ws);
+ if(!hasAI()){if(!auto)show('Por ahora la voz no está disponible, pero escribime acá y te ayudo igual 😊');return done(false)}
+ starting=true;
+ const fail=m=>{starting=false;stopLive(auto?'quiet':m);done(false)};
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){starting=false;if(!auto)show('No pude acceder al micrófono. Revisá los permisos del navegador o escribime por acá.');st=null;return done(false)}
  closing=0;nudged=false;lout=lin='';t0call=Date.now();lastAct=t0call;susp=0;
- ac=new AudioContext({sampleRate:16000});nt=0;ac.onstatechange=()=>{$('snd').style.display=ac&&ac.state!='running'?'block':'none'};ac.resume().catch(()=>{});setTimeout(()=>{if(ac&&ac.state!='running')$('snd').style.display='block'},500);
- $('st').textContent='Conectando…';let ready=false;const to=setTimeout(()=>{if(!ready)fail('fallo')},9000);
- ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key));
+ ac=new (window.AudioContext||window.webkitAudioContext)();nt=0;ac.onstatechange=()=>{$('snd').style.display=ac&&ac.state!='running'?'block':'none'};ac.resume().catch(()=>{});setTimeout(()=>{if(ac&&ac.state!='running')$('snd').style.display='block'},500);
+ $('st').textContent='Conectando…';let ready=false,url;
+ try{url=await liveUrl()}catch(e){console.error(e);return fail('fallo')}
+ const to=setTimeout(()=>{if(!ready)fail('fallo')},9000);
+ ws=new WebSocket(url);
  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/'+C.mlive,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S().voice}}}},systemInstruction:{parts:[{text:sys()}]},tools:[{functionDeclarations:FN}],inputAudioTranscription:{},outputAudioTranscription:{}}}));
  ws.onmessage=async ev=>{const m=JSON.parse(ev.data instanceof Blob?await ev.data.text():ev.data);if(!ws)return;
-  if(m.setupComplete){ready=true;clearTimeout(to);$('mic').classList.add('live');$('mic').textContent='⏹ Terminar llamada';$('st').textContent='🎙️ En llamada · te escucho';chips([]);
-   const src=ac.createMediaStreamSource(st);pr=ac.createScriptProcessor(4096,1,1);pr.onaudioprocess=e=>{if(!ws||ws.readyState!=1)return;const f=e.inputBuffer.getChannelData(0),o=new Int16Array(f.length);for(let k=0;k<f.length;k++)o[k]=Math.max(-1,Math.min(1,f[k]))*32767;ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(o.buffer),mimeType:'audio/pcm;rate=16000'}}}))};src.connect(pr);pr.connect(ac.destination);
+  if(m.setupComplete){ready=true;starting=false;clearTimeout(to);$('mic').classList.add('live');$('mic').textContent='⏹ Terminar llamada';$('st').textContent='🎙️ En llamada · te escucho';chips([]);
+   const src=ac.createMediaStreamSource(st);pr=ac.createScriptProcessor(4096,1,1);pr.onaudioprocess=e=>{if(!ws||ws.readyState!=1)return;const o=ds(e.inputBuffer.getChannelData(0),ac.sampleRate);ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(o.buffer),mimeType:'audio/pcm;rate=16000'}}}))};src.connect(pr);pr.connect(ac.destination);
    ws.send(JSON.stringify({realtimeInput:{text:OPEN}}));lastAct=Date.now();idleT=setInterval(idle,1000);done(true)}
   const sc=m.serverContent;if(sc){
    if(sc.interrupted){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];nt=0}
@@ -355,7 +374,7 @@ function startLive(auto){return new Promise(async done=>{const key=(C.key||'').t
    if(closing==1){clearTimeout(endT);endT=setTimeout(()=>stopLive('fin'),20000)}}
   if(m.goAway)stopLive('max')};
  ws.onerror=()=>{if(!ready)fail('fallo')};ws.onclose=()=>{if(!ready){clearTimeout(to);done(false)}stopLive(closing?'fin':'red')}})}
-function stopLive(why){if(!ws&&!ac&&!st)return;clearInterval(idleT);clearTimeout(endT);idleT=endT=null;const w=ws;ws=null;try{w&&w.close()}catch(e){}
+function stopLive(why){starting=false;if(!ws&&!ac&&!st)return;clearInterval(idleT);clearTimeout(endT);idleT=endT=null;const w=ws;ws=null;try{w&&w.close()}catch(e){}
  try{pr&&pr.disconnect()}catch(e){}pr=null;st&&st.getTracks().forEach(t=>t.stop());st=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{ac&&ac.close()}catch(e){}ac=null;nt=0;closing=0;
  $('snd').style.display='none';$('mic').classList.remove('live');$('adv').classList.remove('speaking');paint();
  if(why=='fin'){$('st').textContent='Llamada finalizada';chips(['✅ Quiero empezar','Seguir hablando 🎙️'])}
@@ -369,7 +388,7 @@ addEventListener('pagehide',()=>stopLive('manual'));
  paint();makeFlow();build();plans();render();
  hist=[{role:'user',parts:[{text:'Hola'}]},{role:'model',parts:[{text:greet()+' '+FLOW[0].q}]}];
  await sleep(700);
- if(C.autoVoice!=='no'&&(C.key||'').trim()){$('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';if(await startLive(true))return;
+ if(C.autoVoice!=='no'&&hasAI()){$('bub').innerHTML='<span class="dots"><i></i><i></i><i></i></span>';if(await startLive(true))return;
   say(greet());say(FLOW[0].q);say('Si preferís hablar conmigo por voz, tocá el botón del micrófono 🎙️ cuando quieras.');ask();return}
  say(greet());say(FLOW[0].q);ask()})();
 </script></body></html>
