@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración · Asesor IA</title>
+<style>
+:root{box-sizing:border-box;--bg:#f2f4f9;--card:#fff;--tx:#0d1424;--mut:#5a6578;--line:#e3e8f1;--acc:#2563eb;--ok:#0fa968;--bad:#ef4444;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e16;--card:#141a26;--tx:#edf0f7;--mut:#9aa5b9;--line:#242c3d;--acc:#5b9bff;--ok:#34d399}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,#0a1736,#1e47d6);color:#fff;padding:22px 18px}header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;opacity:.8;font-size:.9rem}
+main{max-width:760px;margin:-14px auto 0;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(10,20,50,.06)}
+h2{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+label{display:block;font-size:.8rem;color:var(--mut);margin-top:10px}
+input,select,textarea{width:100%;font:inherit;font-size:.92rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--tx);margin-top:3px}
+textarea{min-height:110px;resize:vertical}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hint{font-size:.76rem;color:var(--mut);margin-top:5px}
+.prow{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.prow b{font-size:.85rem}
+.bt{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}button.g{background:var(--bg);color:var(--tx);border:1px solid var(--line)}
+.msg{font-size:.85rem;margin-top:10px;color:var(--ok)}.err{color:var(--bad)}
+#lock{max-width:380px;margin:60px auto;padding:0 14px}
+@media(max-width:560px){.r2,.r3{grid-template-columns:1fr}}
+</style></head><body>
+<div id="lock"><div class="card"><h2>🔐 Acceso administrador</h2><label id="plb"></label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><div class="msg err" id="pmsg"></div><div class="bt" style="margin-top:12px"><button id="pok">Entrar</button></div></div></div>
+
+<div id="app" style="display:none">
+<header><h1>⚙️ Administración del asesor IA</h1><p>Configurá la conexión, el vendedor y los planes. Luego descargá config.json y subilo junto a index.html.</p></header>
+<main>
+<section class="card"><h2>Agencia</h2><label>Nombre de la agencia<input id="brand"></label><label>WhatsApp (código de país, sin + ni espacios)<input id="wa" inputmode="numeric" placeholder="5493541123456"></label></section>
+
+<section class="card"><h2>Vendedor IA</h2>
+<div class="r2"><label>Nombre<input id="name"></label><label>Género<select id="gender"><option value="f">Mujer (asesora)</option><option value="m">Hombre (asesor)</option></select></label></div>
+<label>Voz natural (Gemini Live)<select id="voice"><optgroup label="Voces femeninas"><option>Kore</option><option>Aoede</option><option>Leda</option><option>Zephyr</option><option>Callirrhoe</option><option>Autonoe</option><option>Despina</option><option>Sulafat</option></optgroup><optgroup label="Voces masculinas"><option>Puck</option><option>Charon</option><option>Fenrir</option><option>Orus</option><option>Enceladus</option><option>Iapetus</option><option>Algieba</option><option>Schedar</option></optgroup></select></label>
+<div class="hint">Probá las voces en Google AI Studio y elegí la que mejor suene en español.</div>
+<label>Personalidad<select id="persona"><option value="cercana">Cercana y cálida</option><option value="profesional">Profesional y formal</option><option value="dinamica">Dinámica y entusiasta</option><option value="consultiva">Tranquila y consultiva</option></select></label>
+<label>Instrucciones extra y conocimiento del negocio<textarea id="extra" placeholder="Ej: Atendemos de lunes a viernes de 9 a 18. Ofrecer siempre una visita a la agencia."></textarea></label>
+<div class="hint">Ya viene incluido: las cuotas no se adelantan (se podría evaluar en el camino), conviene empezar cuanto antes y el retiro se da al pagar la última cuota.</div></section>
+
+<section class="card"><h2>Llamada de voz automática</h2>
+<label>Conectar la voz apenas se abre la página<select id="autoVoice"><option value="si">Sí: saluda y explica el sistema solo</option><option value="no">No: el cliente toca el micrófono</option></select></label>
+<div class="r2"><label>Segundos de silencio antes de preguntar “¿alguna otra duda?”<input id="idle1" inputmode="numeric" placeholder="25"></label><label>Segundos más hasta cortar la llamada<input id="idle2" inputmode="numeric" placeholder="15"></label></div>
+<div class="hint">La llamada también se corta sola cuando el cliente dice que no tiene más consultas, y como máximo a los 8 minutos. El navegador siempre pide permiso del micrófono la primera vez y puede dejar el sonido en pausa hasta el primer toque en la pantalla: eso lo decide el navegador, no se puede evitar.</div></section>
+
+<section class="card"><h2>Catálogo de autos</h2>
+<label>Catálogo personalizado (opcional)<textarea id="catalogo" placeholder="Dejalo vacío para usar el catálogo incluido en index.html (precios de referencia de noviembre 2026: 0km según listas de las marcas y usados según la guía CCA)."></textarea></label>
+<div class="hint">Si escribís algo acá, el vendedor usa SOLO este texto en lugar del catálogo incluido. Formato sugerido, una línea por auto: “0km Fiat Cronos: desde $37,8 millones. Sedán, baúl grande. Sirve para app, familia, ruta.” Los precios de autos cambian todos los meses: conviene actualizarlo una vez por mes.</div></section>
+
+<section class="card"><h2>Planes</h2><div id="plans"></div><div class="hint">Dejá la cuota vacía para quitar un plan. La entrada se divide en partes iguales según los pagos.</div></section>
+
+<section class="card"><h2>Conexión con Gemini</h2>
+<label>API key de Gemini<input id="key" type="password" autocomplete="off" placeholder="AIza…"></label>
+<div class="r2"><label>Modelo de chat<input id="mchat"></label><label>Modelo de voz (Live)<input id="mlive"></label></div>
+<div class="hint">Sin API key, el asesor funciona igual en modo guiado (sin IA libre ni voz).</div></section>
+
+<section class="card"><h2>Publicar</h2>
+<div class="bt"><button id="save">Guardar para vista previa</button><button class="g" id="prev">Ver vista previa</button><button id="dl">⬇ Descargar config.json</button><button class="g" id="imp">Cargar config.json</button><input type="file" id="file" accept=".json" style="display:none"></div>
+<div class="msg" id="msg"></div>
+<div class="hint"><b>Cómo se publica:</b> subí index.html, admin.html y el config.json descargado a la misma carpeta de tu hosting. "Guardar" y "Vista previa" solo valen en este navegador.<br><b>Importante con la voz automática:</b> cada visita abre una sesión de voz que consume cuota de tu API key. En Google Cloud, restringí la key a tu dominio (HTTP referrers) y poné un límite de gasto.<br><b>Ojo:</b> config.json es un archivo público: quien lo abra puede ver la API key. Para producción, lo seguro es un servidor que guarde la clave y entregue tokens temporales. El PIN solo oculta este panel; no es una protección real.</div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+const DEF={key:'',mchat:'gemini-3.8-flash',mlive:'gemini-3.1-flash-live-preview',wa:'',brand:'Tu Agencia',name:'Lucía',gender:'f',voice:'Kore',persona:'cercana',extra:'',autoVoice:'si',idle1:25,idle2:15,catalogo:'',plans:[
+ {c:230000,ent:500000,ne:2,q:7,tag:'Cuota más baja',note:''},{c:410000,ent:850000,ne:2,q:5,tag:'Equilibrado',note:''},
+ {c:610000,ent:1300000,ne:2,q:3,tag:'Más rápido',note:'Incluye modelos 2016 en adelante y requiere además una entrega mínima de $4 a $5 millones.'}]};
+const hs=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+let base={},pinHash='';
+const F=['brand','wa','name','gender','voice','persona','extra','autoVoice','idle1','idle2','catalogo','key','mchat','mlive'];
+function fill(c){c={...DEF,...c};F.forEach(k=>$(k).value=c[k]??'');const pl=[...(c.plans||[])];while(pl.length<3)pl.push({});
+ $('plans').innerHTML=pl.slice(0,3).map((x,k)=>`<div class="prow"><b>Plan ${k+1}</b><div class="r3"><label>Cuota ($)<input data-k="c" data-i="${k}" inputmode="numeric" value="${x.c||''}"></label><label>Entrada total ($)<input data-k="ent" data-i="${k}" inputmode="numeric" value="${x.ent||''}"></label><label>Pagos de entrada<select data-k="ne" data-i="${k}"><option ${x.ne==1?'selected':''}>1</option><option ${(x.ne||2)==2?'selected':''}>2</option></select></label></div><div class="r2"><label>Cantidad de cuotas<input data-k="q" data-i="${k}" inputmode="numeric" value="${x.q||''}"></label><label>Etiqueta<input data-k="tag" data-i="${k}" value="${x.tag||''}"></label></div><label>Nota o condición especial<input data-k="note" data-i="${k}" value="${x.note||''}"></label></div>`).join('')}
+function read(){const o={};F.forEach(k=>o[k]=$(k).value.trim());o.wa=o.wa.replace(/\D/g,'');const pl=[];
+ document.querySelectorAll('#plans .prow').forEach((r,k)=>{const g=n=>r.querySelector(`[data-k="${n}"]`).value.trim();const c=+g('c').replace(/\D/g,'');if(c>0)pl.push({c,ent:+g('ent').replace(/\D/g,'')||0,ne:+g('ne')||2,q:+g('q')||1,tag:g('tag'),note:g('note')})});
+ o.plans=pl.length?pl:DEF.plans;o.pin=pinHash;return o}
+$('gender').onchange=()=>{const f=$('gender').value!='m';if(['Lucía','Mateo',''].includes($('name').value.trim()))$('name').value=f?'Lucía':'Mateo';$('voice').value=f?'Kore':'Puck'};
+$('save').onclick=()=>{ls('cfg',JSON.stringify(read()));$('msg').textContent='✔ Guardado en este navegador. Abrí la vista previa para verlo.'};
+$('prev').onclick=()=>{ls('cfg',JSON.stringify(read()));window.open('index.html#preview','_blank')};
+$('dl').onclick=()=>{const b=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='config.json';a.click();$('msg').textContent='✔ config.json descargado. Subilo a la misma carpeta que index.html.'};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const c=JSON.parse(await e.target.files[0].text());if(c.pin)pinHash=c.pin;fill(c);$('msg').textContent='✔ Configuración cargada.'}catch(x){$('msg').textContent='No pude leer ese archivo.';$('msg').className='msg err'}};
+function enter(){$('lock').style.display='none';$('app').style.display='block'}
+async function boot(){let c={};try{const r=await fetch('config.json?'+Date.now());if(r.ok)c=await r.json()}catch(e){}
+ try{const l=JSON.parse(ls('cfg')||'null');if(l)c=l}catch(e){}
+ base=c;pinHash=c.pin||ls('apin')||'';fill(c);
+ $('plb').textContent=pinHash?'Ingresá tu PIN de administrador':'Creá un PIN de administrador (mínimo 4 caracteres)'}
+$('pok').onclick=()=>{const v=$('pin').value.trim();if(!pinHash){if(v.length<4){$('pmsg').textContent='Mínimo 4 caracteres';return}pinHash=hs(v);ls('apin',pinHash)}else if(hs(v)!==pinHash){$('pmsg').textContent='PIN incorrecto';return}enter()};
+$('pin').onkeydown=e=>{if(e.key=='Enter')$('pok').click()};
+boot();
+</script></body></html>
